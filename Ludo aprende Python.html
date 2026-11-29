@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludo aprende Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 13-year-olds: playful, warm, clear
+   IDEA a story in six game levels, each with a lab bench to try the idea
+   PICTURE Ludo the literal robot, large in the hero, plus a level route like a game map
+   COLOUR Python's own yellow and blue, coral accent for errors and highlights
+   TYPE Fredoka for titles, Nunito for text, JetBrains Mono only for code
+   LAYOUT hero: title + robot; each level: story beside its lab, code + summary below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#10263d,#eef3f8);--soft:light-dark(#4a5f74,#b5c4d3);--paper:light-dark(#fff6d1,#162230);--line:light-dark(#d7e1eb,#2b3b4c);--blue:light-dark(#2f6fa8,#7db7ec);--coral:light-dark(#d83d33,#ff8277);--ok:light-dark(#1d7f4e,#5fd39a);--hero:light-dark(#ffd43b,#1a2b3d);--heroInk:light-dark(#10263d,#ffe27a);--panel:light-dark(#ffffff,#121d29);--code:#0f2238}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,58px);font-weight:700}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700;margin-bottom:16px}
+h3{font-size:21px;font-weight:600;margin-bottom:8px}
+p{margin:0 0 14px}
+a{color:var(--blue)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.alt{background:var(--paper)}
+nav{background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);z-index:10}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.scroll{display:flex;gap:8px;overflow-x:auto;max-width:1200px;margin:0 auto}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;border-radius:99px;border:1px solid var(--line)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--hero);color:var(--heroInk);border-color:transparent}
+.hero{background:var(--hero);color:var(--heroInk)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.hero p{font-size:19px;max-width:34em}
+.hero .lead{font-weight:700}
+.robot{width:100%;max-width:400px;justify-self:center;display:block}
+.bubble{background:#fff;color:#10263d;border-radius:18px;padding:12px 18px;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:15px;display:inline-block;margin-bottom:14px;box-shadow:0 3px 0 #10263d}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:34px;position:relative}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:26px;height:8px;background:#3776ab;border-radius:9px}
+.stop{position:relative;text-align:center;text-decoration:none;color:inherit;font-weight:800;font-size:14px;line-height:1.25}
+.stop b{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 8px;border-radius:50%;background:#fff;color:#10263d;border:6px solid #3776ab;font:700 22px Fredoka,sans-serif}
+.stop:hover b,.stop:focus-visible b{background:#10263d;color:#ffd43b}
+.chap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tag{display:inline-block;background:var(--hero);color:var(--heroInk);font:600 15px Fredoka,sans-serif;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.story p{max-width:36em}
+.say{border-left:5px solid var(--blue);padding-left:14px;font-weight:700}
+.ludo{border-left-color:var(--coral);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px}
+.lab{background:var(--panel);border:2px solid var(--ink);border-radius:20px;padding:20px;box-shadow:6px 6px 0 var(--blue)}
+.lab h3::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:1px}
+.lab .hint{color:var(--soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+label{font-weight:700;font-size:15px}
+input[type=text],input[type=number]{font:16px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px;width:12em}
+input[type=number]{width:6em}
+input:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:44px}
+button{font:700 15px Nunito,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--hero);color:#10263d;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:active{transform:translateY(1px)}
+pre{background:var(--code);color:#e8f0f8;border-radius:14px;padding:14px 16px;margin:0 0 14px;font:14px/1.6 'JetBrains Mono',monospace;overflow-x:auto}
+code{font-family:'JetBrains Mono',monospace;font-size:.92em}
+p code,li code{background:color-mix(in srgb,var(--blue) 14%,transparent);padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}
+.k{color:#ff9e64}.s{color:#9ece6a}.c{color:#8a9bb0;font-style:italic}.n{color:#7dcfff}.b{color:#ffd43b}
+.out{background:#06121f;color:#c8f7d0;border-radius:12px;padding:12px 14px;font:14px/1.55 'JetBrains Mono',monospace;min-height:48px;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .err{color:#ff8a80}
+.big{font:700 clamp(28px,4vw,40px)/1.1 Fredoka,sans-serif}
+.box{display:inline-grid;place-items:center;min-width:120px;padding:16px 18px 12px;border:3px solid var(--ink);border-top-width:10px;border-radius:10px;background:var(--paper);font:600 20px 'JetBrains Mono',monospace;position:relative;margin-top:22px}
+.box span{position:absolute;top:-34px;left:8px;font:700 14px Nunito,sans-serif;background:var(--hero);color:#10263d;padding:2px 10px;border-radius:8px}
+.typeTag{font:700 16px 'JetBrains Mono',monospace;padding:6px 12px;border-radius:10px;color:#fff}
+.lines div{font:14px/1.9 'JetBrains Mono',monospace;padding:0 10px;border-radius:8px;white-space:pre;overflow-x:auto}
+.lines .on{background:var(--hero);color:#10263d;font-weight:600}
+.lines .off{opacity:.45}
+.dots{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
+.pair{display:flex;gap:4px;padding:5px;border:2px dashed var(--blue);border-radius:99px}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--blue)}
+.dot.left{background:var(--coral);outline:3px solid var(--coral);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:40px}
+.chip{font:600 15px 'JetBrains Mono',monospace;padding:6px 10px;border-radius:10px;background:var(--paper);border:2px solid var(--line)}
+.chip.hot{background:var(--hero);color:#10263d;border-color:var(--ink)}
+.chip.skip{text-decoration:line-through;opacity:.5}
+.chip.stop{background:var(--coral);color:#fff;border-color:var(--coral)}
+.termo{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;align-items:center}
+.vessel{height:170px;border:4px solid var(--ink);border-radius:18px 18px 26px 26px;position:relative;overflow:hidden;background:var(--bg)}
+.water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#7db7ec,#2f6fa8);transition:height .5s}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.item{border:2px solid var(--ink);border-radius:12px;padding:8px 12px 4px;background:var(--paper);font:600 15px 'JetBrains Mono',monospace;text-align:center}
+.item small{display:block;font:700 12px Nunito,sans-serif;color:var(--soft);border-top:1px solid var(--line);margin-top:4px}
+.item.new{background:var(--hero);color:#10263d}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px;margin:12px 0}
+.stat{border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.stat code{display:block;font-size:13px;color:var(--soft);background:none;padding:0}
+.stat b{font:700 24px Fredoka,sans-serif;white-space:nowrap}
+.machine{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center;margin:14px 0}
+.gear{border:3px solid var(--ink);border-radius:16px;background:var(--blue);color:#fff;padding:14px 12px;font:600 15px 'JetBrains Mono',monospace}
+.slot{border:2px dashed var(--ink);border-radius:12px;padding:10px;font:700 18px 'JetBrains Mono',monospace}
+.die{width:96px;height:96px;border:4px solid var(--ink);border-radius:20px;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:10px;color:#10263d}
+.die i{width:16px;height:16px;border-radius:50%;background:#10263d;place-self:center}
+.die.num{display:grid;place-items:center;font:700 38px Fredoka,sans-serif}
+.below{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px}
+.sum{border-top:4px solid var(--blue);padding-top:12px}
+.sum ul{margin:0;padding-left:20px}.sum li{margin-bottom:6px}
+.warn{color:var(--coral);font-weight:800}
+.quiz{max-width:760px}
+.q{border:2px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:14px;background:var(--panel)}
+.q .opts{display:grid;gap:8px;margin-top:10px}
+.q .opts button{background:var(--bg);color:var(--ink);text-align:left;border-color:var(--line);font-weight:700}
+.q .opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.q .opts button.wrong{background:var(--coral);border-color:var(--coral);color:#fff}
+.q .why{margin-top:10px;font-size:15px;color:var(--soft)}
+.score{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;padding:10px 18px;border-radius:99px}
+footer{background:var(--code);color:#dbe6f1}
+footer a{color:#ffd43b}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.chap,.below{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.heroGrid{grid-template-columns:minmax(0,1fr)}.robot{max-width:240px}.pic{order:-1}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.route::before{display:none}.termo{grid-template-columns:70px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.blink{animation:blink 4s infinite;transform-origin:center 120px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Niveles"><div class="scroll">
+<a href="#prologo">Prólogo</a><a href="#nivel-1">1 · Hablar</a><a href="#nivel-2">2 · Decidir</a><a href="#nivel-3">3 · Repetir</a><a href="#nivel-4">4 · Guardar</a><a href="#nivel-5">5 · Herramientas</a><a href="#nivel-6">6 · Recetas</a><a href="#final">Final</a>
+</div></nav>
+
+<header class="band hero" id="prologo">
+<div class="wrap">
+<h1 style="max-width:16em;margin-bottom:22px">Ludo, el robot que hacía todo al pie de la letra</h1>
+<div class="heroGrid">
+<div>
+<p class="lead">Faltaban seis semanas para la Feria de Ciencias y Sofi, de 2° año, todavía no tenía proyecto.</p>
+<p>Buscando un alargue en el laboratorio de Tecno, debajo de una montaña de cables, encontró un robot petiso y abollado. En la espalda tenía una etiqueta: <b>LUDO · solo entiende Python</b>.</p>
+<p>Lo enchufó y le dijo: «Hola, Ludo. Saludá». Ludo parpadeó y… nada. Ahí Sofi descubrió la regla más importante de la programación: <b>la computadora no hace lo que querés decir, hace exactamente lo que le escribís</b>. Ni una coma más, ni una coma menos.</p>
+<p>Su plan: enseñarle Python a Ludo para que sea el juego de preguntas de su stand. Acompañala en 6 niveles. Ella aprende… y vos lo probás en cada laboratorio.</p>
+</div>
+<div class="pic" style="text-align:center">
+<div class="bubble">&gt;&gt;&gt; esperando órdenes_</div>
+<svg class="robot" viewBox="0 0 300 330" role="img" aria-label="Ludo, un robot azul con antena y pantalla con ojos amarillos">
+<ellipse cx="150" cy="316" rx="110" ry="12" fill="#10263d" opacity=".18"/>
+<line x1="150" y1="44" x2="150" y2="14" stroke="#10263d" stroke-width="6" stroke-linecap="round"/>
+<circle cx="150" cy="14" r="11" fill="#ff5a4e" stroke="#10263d" stroke-width="4"/>
+<rect x="62" y="42" width="176" height="128" rx="34" fill="#3776ab" stroke="#10263d" stroke-width="6"/>
+<rect x="70" y="50" width="160" height="22" rx="11" fill="#5b93c7" opacity=".7"/>
+<rect x="84" y="70" width="132" height="80" rx="20" fill="#10263d"/>
+<g class="blink"><rect x="104" y="92" width="26" height="30" rx="9" fill="#ffd43b"/><rect x="170" y="92" width="26" height="30" rx="9" fill="#ffd43b"/></g>
+<path d="M126 134 q24 14 48 0" fill="none" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/>
+<rect x="44" y="92" width="22" height="44" rx="10" fill="#ffd43b" stroke="#10263d" stroke-width="5"/>
+<rect x="234" y="92" width="22" height="44" rx="10" fill="#ffd43b" stroke="#10263d" stroke-width="5"/>
+<rect x="128" y="168" width="44" height="18" fill="#2a5a87" stroke="#10263d" stroke-width="5"/>
+<rect x="78" y="182" width="144" height="104" rx="26" fill="#3776ab" stroke="#10263d" stroke-width="6"/>
+<path d="M90 196 h120" stroke="#5b93c7" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+<rect x="108" y="212" width="84" height="46" rx="12" fill="#10263d"/>
+<circle cx="128" cy="235" r="8" fill="#ffd43b"/><circle cx="150" cy="235" r="8" fill="#ff5a4e"/><circle cx="172" cy="235" r="8" fill="#7ee0a6"/>
+<path d="M78 210 q-38 18 -30 62" fill="none" stroke="#10263d" stroke-width="16" stroke-linecap="round"/>
+<path d="M78 210 q-38 18 -30 62" fill="none" stroke="#3776ab" stroke-width="8" stroke-linecap="round"/>
+<path d="M222 210 q40 -6 46 -52" fill="none" stroke="#10263d" stroke-width="16" stroke-linecap="round"/>
+<path d="M222 210 q40 -6 46 -52" fill="none" stroke="#3776ab" stroke-width="8" stroke-linecap="round"/>
+<circle cx="48" cy="276" r="12" fill="#ffd43b" stroke="#10263d" stroke-width="5"/>
+<circle cx="268" cy="154" r="12" fill="#ffd43b" stroke="#10263d" stroke-width="5"/>
+<rect x="96" y="284" width="40" height="26" rx="10" fill="#10263d"/><rect x="164" y="284" width="40" height="26" rx="10" fill="#10263d"/>
+</svg>
+</div>
+</div>
+<div class="route" aria-label="Mapa de niveles">
+<a class="stop" href="#nivel-1"><b>1</b>Ludo aprende a hablar</a>
+<a class="stop" href="#nivel-2"><b>2</b>El control de la entrada</a>
+<a class="stop" href="#nivel-3"><b>3</b>El castigo de las 100 veces</a>
+<a class="stop" href="#nivel-4"><b>4</b>La mochila de Sofi</a>
+<a class="stop" href="#nivel-5"><b>5</b>¿Me llevo Matemática?</a>
+<a class="stop" href="#nivel-6"><b>6</b>La receta de la abuela</a>
+</div>
+</div>
+</header>
+
+<!-- NIVEL 1 -->
+<section class="band" id="nivel-1"><div class="wrap">
+<div class="chap">
+<div class="story">
+<span class="tag">Nivel 1 · Primeros pasos</span>
+<h2>Ludo aprende a hablar</h2>
+<p>Sofi probó de nuevo, esta vez en Python: <code>print("Hola, 2° LDV")</code>. La pantalla de Ludo se iluminó y dijo exactamente eso. Primer logro.</p>
+<p>Después quiso que Ludo recordara el nombre de cada visitante. Descubrió que Ludo tiene cajones con etiqueta: las <b>variables</b>. Escribís <code>nombre = "Tomi"</code> y Ludo guarda "Tomi" en el cajón que dice <i>nombre</i>. El <code>=</code> no es "igual": es <b>"guardá esto acá"</b>.</p>
+<p>Un día se olvidó las comillas y escribió <code>print(Hola)</code>. Ludo contestó:</p>
+<p class="say ludo">NameError: no tengo ningún cajón llamado Hola</p>
+<p>Claro: sin comillas, Ludo cree que <i>Hola</i> es el nombre de un cajón. Con comillas, entiende que es un texto.</p>
+<p>Lo más difícil vino con <code>input()</code>, la orden para hacer preguntas. Ludo le preguntó la edad a su primo Bauti, que escribió <i>trece</i> con letras. Ludo quiso convertirlo a número con <code>int()</code>, no pudo, y se trabó con un error rojo. Sofi le armó un plan B con <code>try</code> y <code>except</code>: «intentá esto; si sale mal, no te rompas, avisá».</p>
+</div>
+<div class="lab">
+<h3>Laboratorio: ¿qué guarda el cajón?</h3>
+<p class="hint">Escribí un valor y mirá qué tipo de dato es para Python.</p>
+<div class="row"><label for="tval">Valor:</label><input type="text" id="tval" value="13"></div>
+<div class="row" id="tpre"><button class="ghost" data-v="13">13</button><button class="ghost" data-v="1.55">1.55</button><button class="ghost" data-v='"Sofi"'>"Sofi"</button><button class="ghost" data-v="True">True</button><button class="ghost" data-v="1,5">1,5</button></div>
+<div class="row" style="gap:18px"><div class="box" id="tbox"><span>dato</span>13</div><div><span class="typeTag" id="ttype">int</span><p id="tsay" style="margin-top:10px">Un número entero, sin coma.</p></div></div>
+<hr style="border:0;border-top:2px dashed var(--line);margin:18px 0">
+<h3>Laboratorio: la trampa del input()</h3>
+<p class="hint">input() siempre devuelve texto. Probá sumar con y sin convertir.</p>
+<div class="row"><input type="text" id="sa" value="2" aria-label="Primer valor"><b>+</b><input type="text" id="sb" value="3" aria-label="Segundo valor"></div>
+<div class="row"><button id="sNo">Sumar sin convertir</button><button id="sInt">Sumar con int() y try</button></div>
+<pre id="scode"></pre>
+<div class="out" id="sout">Elegí un botón.</div>
+</div>
+</div>
+<div class="below">
+<div><h3>El código</h3>
+<pre class="py">nombre = input("¿Cómo te llamás? ")   # siempre devuelve texto (str)
+try:
+    edad = int(input("¿Cuántos años tenés? "))
+    print("Hola", nombre, "tenés", edad, "años")
+except ValueError:
+    print("Eso no es un número. Probá de nuevo.")</pre></div>
+<div class="sum"><h3>En criollo</h3><ul>
+<li><code>print()</code> muestra, <code>input()</code> pregunta y <code>=</code> guarda.</li>
+<li>Cuatro tipos: <code>int</code> (13), <code>float</code> (1.55), <code>str</code> ("Sofi") y <code>bool</code> (True o False).</li>
+<li>Los decimales van con <b>punto</b>: 1.5, no 1,5.</li>
+<li>Para hacer cuentas: <code>+ - * /</code>. Para comparar: <code>== != &gt; &lt; &gt;= &lt;=</code>.</li>
+<li class="warn">Ojo: "2" + "3" da "23". Convertí con int() o float().</li>
+</ul></div>
+</div>
+</div></section>
+
+<!-- NIVEL 2 -->
+<section class="band alt" id="nivel-2"><div class="wrap">
+<div class="chap">
+<div class="story">
+<span class="tag">Nivel 2 · Condicionales</span>
+<h2>El control de la entrada</h2>
+<p>El stand de Sofi iba a tener un túnel del terror hecho con cajas de cartón. El profe puso una condición: solo desde los 12 años. Ludo sería el que controla la entrada.</p>
+<p>Primer intento: Sofi le enseñó a preguntar la edad. Ludo preguntaba muy educado… y dejaba pasar a todos, incluido un nene de 6 años con un globo. ¿Por qué? Porque nunca le dijo <b>qué hacer con la respuesta</b>.</p>
+<p>Ahí aparecieron <code>if</code> (si), <code>elif</code> (sino, si) y <code>else</code> (sino). Es un cruce de caminos: Ludo hace una pregunta que solo se contesta con True o False y, según eso, elige un camino. Revisa las preguntas en orden y entra en la primera que da True.</p>
+<p>Detalle que Ludo no perdona: los dos puntos al final y la sangría. Las líneas corridas hacia la derecha son las que están "adentro" de cada camino.</p>
+<p>Con el éxito vinieron las filas largas. Sofi decidió partirlas en dos: números de entrada pares por la izquierda, impares por la derecha. El truco fue el operador <code>%</code>, que da el resto de una división.</p>
+</div>
+<div class="lab">
+<h3>Laboratorio: sos Ludo en la puerta</h3>
+<p class="hint">Mové la edad y mirá qué camino del programa se ejecuta.</p>
+<div class="row"><label for="age">Edad:</label><input type="number" id="ageN" value="13" min="-5" max="100" aria-label="Edad en número"><span class="big" id="ageBig">13</span></div>
+<input type="range" id="age" min="-5" max="100" value="13" aria-label="Edad">
+<div class="lines" id="ifLines"></div>
+<div class="out" id="ifOut"></div>
+<hr style="border:0;border-top:2px dashed var(--line);margin:18px 0">
+<h3>Laboratorio: ¿fila par o impar?</h3>
+<p class="hint">Cada entrada se agrupa de a 2. El que queda solo es el resto.</p>
+<input type="range" id="par" min="0" max="21" value="7" aria-label="Número de entrada">
+<div class="dots" id="parDots"></div>
+<div class="out" id="parOut"></div>
+</div>
+</div>
+<div class="below">
+<div><h3>El código</h3>
+<pre class="py">edad = int(input("¿Cuántos años tenés? "))
+if edad &lt;= 0:
+    print("Nadie puede tener esa edad.")
+elif edad &lt; 12:
+    print("Todavía no: el túnel es desde los 12.")
+else:
+    print("¡Pasá! Agarrate fuerte.")
+
+entrada = 7
+if entrada % 2 == 0:      # ¿el resto de dividir por 2 es 0?
+    print("Fila izquierda (par)")
+else:
+    print("Fila derecha (impar)")</pre></div>
+<div class="sum"><h3>En criollo</h3><ul>
+<li><code>if</code> pregunta, <code>elif</code> vuelve a preguntar, <code>else</code> es lo que queda.</li>
+<li>Siempre: <b>dos puntos</b> al final y <b>sangría</b> adentro.</li>
+<li><code>==</code> pregunta si son iguales; <code>=</code> solo, guarda.</li>
+<li><code>numero % 2 == 0</code> quiere decir "es par".</li>
+<li class="warn">Ojo: el orden de las preguntas importa. Ludo entra en la primera que da True y no mira las demás.</li>
+</ul></div>
+</div>
+</div></section>
+
+<!-- NIVEL 3 -->
+<section class="band" id="nivel-3"><div class="wrap">
+<div class="chap">
+<div class="story">
+<span class="tag">Nivel 3 · Ciclos</span>
+<h2>El castigo de las 100 veces</h2>
+<p>Martes, clase de Lengua. Sofi sacó el celular y la profe le dio el castigo clásico: escribir 100 veces «No voy a usar el celular en clase». Esa tarde, en el laboratorio, Ludo lo hizo en menos de un segundo con dos líneas: un ciclo <code>for</code> con <code>range(100)</code>.</p>
+<p>Un <b>ciclo</b> repite un bloque de código. Cada vuelta se llama <b>iteración</b>, como cada vuelta a la cancha en Educación Física. <code>for</code> sirve cuando sabés cuántas vueltas dar, o cuando querés recorrer algo de a un elemento: las letras de una palabra, los temas de una playlist.</p>
+<p>El viernes, en la reunión del equipo, le enseñó a Ludo a cebar mates con un <code>while</code>: «mientras haya agua en el termo, cebá». Se olvidó de una línea, la que le resta agua al termo. Para Ludo el termo nunca se vaciaba… y siguió cebando hasta inundar la mesa. Así aprendió qué es un <b>ciclo infinito</b>.</p>
+<p>Para la música del stand descubrió dos botones más: <code>continue</code> saltea un tema y sigue con el próximo, y <code>break</code> apaga la música del todo.</p>
+</div>
+<div class="lab">
+<h3>Laboratorio: la fábrica de range()</h3>
+<p class="hint">Elegí inicio, fin y paso. El fin nunca se incluye.</p>
+<div class="row"><label for="ra">inicio</label><input type="number" id="ra" value="0"><label for="rb">fin</label><input type="number" id="rb" value="10"><label for="rp">paso</label><input type="number" id="rp" value="2"></div>
+<pre id="rcode"></pre>
+<div class="chips" id="rchips"></div>
+<p class="hint" id="rsay"></p>
+<hr style="border:0;border-top:2px dashed var(--line);margin:18px 0">
+<h3>Laboratorio: el termo de Ludo (while)</h3>
+<div class="termo"><div class="vessel" aria-hidden="true"><div class="water" id="water"></div></div>
+<div><pre id="wcode"></pre><div class="row"><button id="wStep">Dar una vuelta</button><button class="ghost" id="wReset">Llenar el termo</button></div><div class="out" id="wOut"></div></div></div>
+<hr style="border:0;border-top:2px dashed var(--line);margin:18px 0">
+<h3>Laboratorio: la playlist del stand</h3>
+<div class="row"><button data-mode="all">Todos los temas</button><button data-mode="continue">continue en el 3</button><button data-mode="break">break en el 5</button></div>
+<div class="chips" id="plist"></div>
+<div class="out" id="pOut">Elegí un modo.</div>
+</div>
+</div>
+<div class="below">
+<div><h3>El código</h3>
+<pre class="py">for i in range(100):
+    print("No voy a usar el celular en clase")
+
+agua = 5
+while agua &gt; 0:
+    print("Cebando un mate...")
+    agua = agua - 1      # sin esta línea, el ciclo no termina nunca
+print("Se terminó el agua")
+
+for tema in range(1, 7):
+    if tema == 3:
+        continue         # saltea el 3
+    if tema == 5:
+        break            # corta todo en el 5
+    print("Sonando el tema", tema)</pre></div>
+<div class="sum"><h3>En criollo</h3><ul>
+<li><code>for</code>: sabés cuántas vueltas o recorrés algo. <code>while</code>: repetís <b>mientras</b> algo sea verdad.</li>
+<li><code>range(inicio, fin, paso)</code>: el fin <b>no</b> se incluye. Para llegar a 100, <code>range(1, 101)</code>.</li>
+<li>Antes de un <code>while</code>, la variable tiene que existir (inicializar).</li>
+<li><code>continue</code> saltea una vuelta; <code>break</code> corta el ciclo entero.</li>
+<li class="warn">Ojo: si nada cambia la condición del while, Ludo inunda la mesa. En Colab, lo frenás con el botón de stop.</li>
+</ul></div>
+</div>
+</div></section>
+
+<!-- NIVEL 4 -->
+<section class="band alt" id="nivel-4"><div class="wrap">
+<div class="chap">
+<div class="story">
+<span class="tag">Nivel 4 · Estructuras de datos</span>
+<h2>La mochila de Sofi</h2>
+<p>Ludo necesitaba recordar muchas cosas juntas y no daba crear una variable por cada una. Sofi miró su mochila y tuvo la idea: una <b>lista</b>. Adentro entra de todo, en orden, y se pueden meter, sacar y cambiar cosas.</p>
+<p>Ludo, literal como siempre, le explicó un detalle: en una lista, el primer lugar es el <b>0</b>. La carpeta no está en el lugar 1, está en el lugar 0.</p>
+<p>Después anotó los días de Tecno: lunes, miércoles y viernes. Esos no cambian en todo el año, así que usó una <b>tupla</b>: es como una lista, pero bloqueada. Cuando su compañero Juancito intentó cambiar el lunes por el sábado, Ludo se negó con un error.</p>
+<p>Para el juego, cada visitante tenía su ficha: nombre, nivel, vidas. Ahí usó un <b>diccionario</b>, que guarda cada dato con una etiqueta (la <b>clave</b>), como la ficha de un contacto en el celular.</p>
+</div>
+<div class="lab">
+<h3>Laboratorio: la mochila (lista)</h3>
+<div class="list" id="bag"></div>
+<div class="row"><label for="bItem">cosa:</label><input type="text" id="bItem" value="auriculares"><label for="bIdx">lugar:</label><input type="number" id="bIdx" value="1"></div>
+<div class="row"><button data-op="append">.append()</button><button data-op="insert">.insert()</button><button data-op="set">mochila[i] = </button><button data-op="remove">.remove()</button><button data-op="pop">.pop()</button><button class="ghost" data-op="reset">Vaciar y empezar</button></div>
+<div class="out" id="bOut"></div>
+<hr style="border:0;border-top:2px dashed var(--line);margin:18px 0">
+<h3>Laboratorio: los días de Tecno (tupla)</h3>
+<div class="list" id="days"></div>
+<div class="row"><button id="dTry">Probar dias[0] = "sábado"</button></div>
+<div class="out" id="dOut">Una tupla se puede leer, pero no cambiar.</div>
+<hr style="border:0;border-top:2px dashed var(--line);margin:18px 0">
+<h3>Laboratorio: la ficha del jugador (diccionario)</h3>
+<p class="hint">Tocá una clave para leer su valor.</p>
+<div class="keys" id="keys"></div>
+<div class="out" id="kOut"></div>
+</div>
+</div>
+<div class="below">
+<div><h3>El código</h3>
+<pre class="py">mochila = ["carpeta", "cartuchera", "botella"]
+mochila.append("alfajor")      # agrega al final
+mochila.insert(0, "llaves")    # mete en el lugar 0
+mochila.remove("botella")      # saca por nombre
+mochila.pop(1)                 # saca lo que está en el lugar 1
+print(mochila[0])              # llaves
+
+dias = ("lunes", "miércoles", "viernes")   # tupla: no se cambia
+
+jugador = {"nombre": "Sofi", "nivel": 4, "vidas": 3}
+print(jugador["nombre"])       # Sofi</pre></div>
+<div class="sum"><h3>En criollo</h3><ul>
+<li><b>Lista</b> <code>[ ]</code>: una mochila que cambia.</li>
+<li><b>Tupla</b> <code>( )</code>: una lista bloqueada, para lo que no cambia.</li>
+<li><b>Diccionario</b> <code>{ }</code>: una ficha con etiquetas (clave: valor).</li>
+<li>Las posiciones empiezan en <b>0</b>.</li>
+<li class="warn">Ojo: <code>.remove()</code> busca qué borrar; <code>.pop()</code> borra según el lugar.</li>
+</ul></div>
+</div>
+</div></section>
+
+<!-- NIVEL 5 -->
+<section class="band" id="nivel-5"><div class="wrap">
+<div class="chap">
+<div class="story">
+<span class="tag">Nivel 5 · Funciones integradas</span>
+<h2>¿Me llevo Matemática?</h2>
+<p>A dos semanas de la Feria, a Sofi le entró un miedo: ¿le alcanzaban las notas de Matemática? Para no llevarse la materia, necesitaba un 7 de promedio.</p>
+<p>Le pasó la lista de notas a Ludo y le pidió que hiciera las cuentas. Ludo abrió su caja de herramientas: funciones que Python ya trae de fábrica. <code>len()</code> cuenta cuántas notas hay, <code>min()</code> y <code>max()</code> encuentran la peor y la mejor, <code>sum()</code> las suma todas y <code>round()</code> redondea.</p>
+<p>Una <b>función</b> es como una licuadora: ponés algo adentro (los <b>argumentos</b>, entre paréntesis), apretás el botón y sale un resultado. No hace falta saber cómo funciona el motor. Sin darse cuenta, Sofi ya venía usando funciones desde el nivel 1: <code>print()</code>, <code>input()</code>, <code>int()</code> y <code>range()</code>.</p>
+<p>El promedio salió de juntar dos herramientas: <code>sum(notas) / len(notas)</code>. Probá con las tuyas.</p>
+<p class="note">Sofi, Ludo y todos los personajes de este sitio son inventados, al igual que sus notas.</p>
+</div>
+<div class="lab">
+<h3>Laboratorio: la calculadora de notas</h3>
+<p class="hint">Escribí notas separadas por comas o espacios. Los decimales, con punto.</p>
+<div class="row"><label for="notes">notas =</label><input type="text" id="notes" value="6, 8, 7.5, 9, 5" style="width:16em"></div>
+<div class="stats" id="stats"></div>
+<div class="out" id="nOut"></div>
+<hr style="border:0;border-top:2px dashed var(--line);margin:18px 0">
+<h3>Laboratorio: len() con texto</h3>
+<div class="row"><label for="word">texto:</label><input type="text" id="word" value="Leonardo Da Vinci" style="width:16em"></div>
+<div class="out" id="wLen"></div>
+<p class="hint">Los espacios también cuentan como caracteres.</p>
+</div>
+</div>
+<div class="below">
+<div><h3>El código</h3>
+<pre class="py">notas = [6, 8, 7.5, 9, 5]
+print(len(notas))      # 5 notas
+print(min(notas))      # 5
+print(max(notas))      # 9
+print(sum(notas))      # 35.5
+promedio = sum(notas) / len(notas)
+print(round(promedio)) # 7</pre></div>
+<div class="sum"><h3>En criollo</h3><ul>
+<li>Una función tiene nombre, recibe argumentos entre paréntesis y devuelve un resultado.</li>
+<li><code>len</code> cuenta, <code>min</code> y <code>max</code> buscan los extremos, <code>sum</code> suma y <code>round</code> redondea.</li>
+<li>Promedio = <code>sum(lista) / len(lista)</code>.</li>
+<li>Dato curioso: con los números terminados en .5, Python redondea al número <b>par</b> más cercano. <code>round(2.5)</code> da 2.</li>
+<li class="warn">Ojo: no llames <code>sum</code> a una variable, porque se rompe la herramienta.</li>
+</ul></div>
+</div>
+</div></section>
+
+<!-- NIVEL 6 -->
+<section class="band alt" id="nivel-6"><div class="wrap">
+<div class="chap">
+<div class="story">
+<span class="tag">Nivel 6 · Funciones propias y bibliotecas</span>
+<h2>La receta de la abuela</h2>
+<p>El juego ya tenía diez preguntas, y para cada una Sofi copiaba y pegaba el mismo pedazo de código: mostrar la pregunta, leer la respuesta, sumar puntos. Cuando encontró un error, tuvo que corregirlo diez veces.</p>
+<p>Esa noche, en la casa de su abuela, vio el cuaderno de recetas. La abuela no explica cada paso cada vez que cocina: dice «hago la pastafrola» y listo. Los pasos están escritos <b>una sola vez</b>, con un nombre.</p>
+<p>Eso es una <b>función propia</b>: con <code>def</code> escribís la receta y le ponés nombre. Los <b>parámetros</b> son los ingredientes que le pasás. <code>return</code> te da el resultado en la mano, para que lo guardes y lo sigas usando. Escribir la receta no cocina nada: la función se ejecuta recién cuando la <b>llamás</b>.</p>
+<p>Faltaba algo: que el juego eligiera las preguntas al azar. Sofi no tuvo que inventarlo. Usó una <b>biblioteca</b>, una caja de herramientas que ya programó otra persona: con <code>import random</code> le pidió prestado un dado.</p>
+</div>
+<div class="lab">
+<h3>Laboratorio: la máquina area_circ()</h3>
+<p class="hint">El radio y pi entran a la función; con return, sale el área.</p>
+<label for="rad">Radio: <b id="radV">3</b></label>
+<input type="range" id="rad" min="1" max="10" value="3">
+<div class="row"><label for="piv">pi:</label><input type="number" id="piv" value="3.1416" step="0.0001"></div>
+<div class="machine"><div class="slot" id="mIn"></div><div class="gear">def area_circ(r, pi):<br>return pi * r * r</div><div class="slot" id="mOut"></div></div>
+<pre id="mcode"></pre>
+<hr style="border:0;border-top:2px dashed var(--line);margin:18px 0">
+<h3>Laboratorio: el dado de random</h3>
+<div class="row" style="gap:18px"><div class="die" id="die" aria-live="polite"></div><div><button id="roll">Tirar el dado</button><div class="row"><input type="checkbox" id="d33" style="width:22px;height:22px"><label for="d33">Usar el dado del apunte (1 a 33)</label></div></div></div>
+<pre id="dcode"></pre>
+<p class="hint">En <code>randint()</code> el número final sí se incluye, a diferencia de <code>range()</code>.</p>
+</div>
+</div>
+<div class="below">
+<div><h3>El código</h3>
+<pre class="py">import random                     # traemos la biblioteca
+
+def area_circ(r, pi):             # la receta, con 2 ingredientes
+    area = pi * r * r
+    return area                   # el resultado, en la mano
+
+c = area_circ(3, 3.1416)          # recién acá se ejecuta
+print("El área es", c)            # 28.2744
+
+def tirar_dado():
+    return random.randint(1, 6)   # entero al azar del 1 al 6
+
+print(tirar_dado())</pre></div>
+<div class="sum"><h3>En criollo</h3><ul>
+<li><code>def nombre(parametros):</code> escribe la receta. <code>nombre(valores)</code> la cocina.</li>
+<li><code>return</code> devuelve el resultado; <code>print</code> solo lo muestra.</li>
+<li>Los valores entran en los parámetros <b>en orden</b>.</li>
+<li><code>import</code> trae una biblioteca, siempre al principio del programa.</li>
+<li class="warn">Ojo: si la definís y nunca la llamás, no pasa nada.</li>
+</ul></div>
+</div>
+</div></section>
+
+<!-- FINAL -->
+<section class="band hero" id="final"><div class="wrap">
+<span class="tag" style="background:#10263d;color:#ffd43b">Final</span>
+<h2>El día de la Feria</h2>
+<p style="max-width:40em;font-size:18px">El sábado de la Feria, la fila del stand daba la vuelta al patio. Ludo saludaba con su <code>print()</code>, controlaba la edad con un <code>if</code>, repetía preguntas con un <code>for</code>, guardaba los puntajes en una lista y elegía preguntas al azar con <code>random</code>. Todo lo que aprendiste en los 6 niveles, funcionando junto. Este es el juego de Sofi: ¿cuántas sacás?</p>
+</div></section>
+<section class="band"><div class="wrap"><div class="row" style="margin-top:0;margin-bottom:18px"><span class="score" id="score">0 de 8</span><button class="ghost" id="qReset">Jugar de nuevo</button></div><div class="quiz" id="quiz"></div></div></section>
+
+<footer class="band"><div class="wrap">
+<h3>¿Querés la versión completa?</h3>
+<p>Este sitio es la versión para jugar. La teoría formal, con todas las definiciones, está en el <a href="https://claude.ai/artifact/1e4pvkyqqQamWNUfHbvwRw">apunte de Python desde cero</a>.</p>
+<p class="note" style="color:#9fb3c8">Educación Tecnológica 2 · Instituto Leonardo Da Vinci · Curso 2026 · Córdoba</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW='if|elif|else|for|while|in|def|return|import|break|continue|True|False|try|except|and|or|not';
+const BI='print|input|int|float|str|type|range|len|min|max|sum|round';
+const re=new RegExp(`(#.*$)|("[^"\\n]*"|'[^'\\n]*')|\\b(${KW})\\b|\\b(${BI})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`,'gm');
+const hl=src=>esc(src).replace(re,(m,c,s,k,b,n)=>c?`<span class="c">${c}</span>`:s?`<span class="s">${s}</span>`:k?`<span class="k">${k}</span>`:b?`<span class="b">${b}</span>`:`<span class="n">${n}</span>`);
+const code=(el,src)=>{el.innerHTML=hl(src)};
+document.querySelectorAll('pre.py').forEach(p=>{p.innerHTML=hl(p.textContent)});
+const fmt=x=>Number.isInteger(x)?String(x):String(Math.round(x*10000)/10000);
+
+/* Nivel 1: tipos */
+const types={int:['#2f6fa8','Un número entero, sin coma.'],float:['#7b4bb7','Un número con decimales (con punto).'],str:['#1d7f4e','Texto. Va entre comillas.'],bool:['#d83d33','Verdadero o falso. Solo True o False.']};
+const detect=v=>{v=v.trim();if(/^-?\d+$/.test(v))return['int',v];if(/^-?\d*\.\d+$/.test(v))return['float',v];if(v==='True'||v==='False')return['bool',v];if(/^-?\d+,\d+$/.test(v))return['str','"'+v+'"','Ojo: con coma, Python no lo toma como número. Escribilo con punto: '+v.replace(',','.')];if(v==='true'||v==='false')return['str','"'+v+'"','Ojo: True y False van con mayúscula.'];if(/^".*"$|^'.*'$/.test(v))return['str',v];return['str','"'+v+'"','Si es texto, en el código va entre comillas.']};
+const showType=()=>{const [t,shown,extra]=detect($('tval').value||'');$('tbox').innerHTML='<span>dato</span>'+esc(shown||'""');$('ttype').textContent=t;$('ttype').style.background=types[t][0];$('tsay').textContent=extra||types[t][1]};
+$('tval').addEventListener('input',showType);
+$('tpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tval').value=b.dataset.v;showType()});
+showType();
+const sumNo=()=>{const a=$('sa').value,b=$('sb').value;code($('scode'),`a = input()   # "${a}"\nb = input()   # "${b}"\nprint(a + b)`);$('sout').textContent=a+b;$('sout').insertAdjacentHTML('beforeend','\n<span class="c">Pegó los textos, no los sumó.</span>')};
+const sumInt=()=>{const a=$('sa').value.trim(),b=$('sb').value.trim();code($('scode'),`try:\n    a = int(input())   # "${a}"\n    b = int(input())   # "${b}"\n    print(a + b)\nexcept ValueError:\n    print("Eso no es un número entero")`);const ok=/^-?\d+$/.test(a)&&/^-?\d+$/.test(b);$('sout').innerHTML=ok?esc(String(parseInt(a,10)+parseInt(b,10))):'<span class="err">Eso no es un número entero</span>\n<span class="c">El try evitó que Ludo se trabara.</span>'};
+$('sNo').addEventListener('click',sumNo);$('sInt').addEventListener('click',sumInt);sumNo();
+
+/* Nivel 2: condicional */
+const ifSrc=['if edad <= 0:','    print("Nadie puede tener esa edad.")','elif edad < 12:','    print("Todavía no: el túnel es desde los 12.")','else:','    print("¡Pasá! Agarrate fuerte.")'];
+const runIf=(v,typed)=>{$('age').value=v;if(!typed)$('ageN').value=v;$('ageBig').textContent=v;const br=v<=0?0:v<12?1:2;const on=new Set([0]);if(br>=1)on.add(2);if(br===2)on.add(4);on.add(br*2+1);$('ifLines').innerHTML=`<div class="on">edad = ${v}</div>`+ifSrc.map((l,i)=>`<div class="${on.has(i)?(i===br*2+1?'on':''):'off'}">${esc(l)}</div>`).join('');const msgs=['Nadie puede tener esa edad.','Todavía no: el túnel es desde los 12.','¡Pasá! Agarrate fuerte.'];$('ifOut').textContent=msgs[br]};
+$('age').addEventListener('input',e=>runIf(+e.target.value));
+$('ageN').addEventListener('input',e=>{const n=parseInt(e.target.value,10);if(isNaN(n))return;runIf(Math.max(-5,Math.min(100,n)),true)});
+runIf(13);
+const runPar=n=>{let h='';for(let i=0;i<Math.floor(n/2);i++)h+='<div class="pair"><div class="dot"></div><div class="dot"></div></div>';if(n%2)h+='<div class="dot left" title="resto"></div>';$('parDots').innerHTML=h||'<span class="hint">0 entradas: no sobra nada.</span>';$('parOut').innerHTML=`${n} % 2 = ${n%2}  →  ${n%2===0?'par: fila izquierda':'impar: fila derecha'}`};
+$('par').addEventListener('input',e=>runPar(+e.target.value));runPar(7);
+
+/* Nivel 3: range */
+const runRange=()=>{const a=parseInt($('ra').value,10)||0,b=parseInt($('rb').value,10)||0,p=parseInt($('rp').value,10);code($('rcode'),`for i in range(${a}, ${b}, ${isNaN(p)?'?':p}):\n    print(i)`);if(!p){$('rchips').innerHTML='';$('rsay').innerHTML='<span class="warn">ValueError: el paso no puede ser 0.</span>';return}const out=[];for(let i=a;p>0?i<b:i>b;i+=p){out.push(i);if(out.length>60)break}const more=out.length>60;$('rchips').innerHTML=out.slice(0,60).map(i=>`<span class="chip">${i}</span>`).join('')+(more?'<span class="chip">…</span>':'');$('rsay').textContent=out.length?`Da ${more?'más de 60':out.length} vueltas. El ${b} no se incluye.`:'No da ninguna vuelta: con ese inicio y ese paso nunca se llega al fin.'};
+['ra','rb','rp'].forEach(id=>$(id).addEventListener('input',runRange));runRange();
+/* while termo */
+const W0=5;let agua=W0,done=false;
+const drawW=msg=>{$('water').style.height=(agua/W0*92)+'%';code($('wcode'),`while agua > 0:   # ${agua} > 0 → ${agua>0}\n    print("Cebando un mate...")\n    agua = agua - 1`);if(msg!==undefined)$('wOut').innerHTML=msg};
+$('wStep').addEventListener('click',()=>{if(done){drawW('El ciclo ya terminó. Llená el termo para empezar.');return}if(agua>0){agua--;drawW(`Cebando un mate... (quedan ${agua})`)}if(agua===0){done=true;drawW(`agua > 0 → 0 > 0 → False\n<span class="c">La condición es falsa: Ludo sale del ciclo.</span>\nSe terminó el agua`)}});
+$('wReset').addEventListener('click',()=>{agua=W0;done=false;drawW('Termo lleno. Agua = 5.')});
+drawW('Termo lleno. Agua = 5.');
+/* playlist */
+const temas=['Recreo largo','Viento en las sierras','Sábado en el patio','Cuarteto del stand','El último colectivo','Vuelta a casa'];
+const drawP=(mode)=>{const log=[];let h='';let cut=false;temas.forEach((t,i)=>{const n=i+1;let cls='';if(cut){cls='skip'}else if(mode==='continue'&&n===3){cls='skip';log.push(`tema ${n}: continue → lo saltea`)}else if(mode==='break'&&n===5){cls='stop';cut=true;log.push(`tema ${n}: break → se corta la música`)}else{cls='hot';log.push(`Sonando el tema ${n}: ${t}`)}h+=`<span class="chip ${mode?cls:''}">${n}. ${esc(t)}</span>`});$('plist').innerHTML=h;if(mode)$('pOut').textContent=log.join('\n')};
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>drawP(b.dataset.mode)));drawP('');
+
+/* Nivel 4: mochila */
+const BAG0=['carpeta','cartuchera','botella','alfajor'];let bag=BAG0.slice(),last=-1;
+const q=s=>`"${s}"`;
+const drawBag=()=>{$('bag').innerHTML=bag.length?bag.map((x,i)=>`<div class="item ${i===last?'new':''}">${esc(q(x))}<small>lugar ${i}</small></div>`).join(''):'<span class="hint">La mochila está vacía: []</span>'};
+const bout=(c,msg,err)=>{$('bOut').innerHTML=hl(c)+'\n'+(err?`<span class="err">${esc(msg)}</span>`:esc(msg))};
+document.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{const it=$('bItem').value.trim()||'cosa';const i=parseInt($('bIdx').value,10)||0;const op=b.dataset.op;last=-1;
+if(op==='append'){bag.push(it);last=bag.length-1;bout(`mochila.append(${q(it)})`,'Agregado al final.')}
+else if(op==='insert'){const k=Math.max(0,Math.min(i,bag.length));bag.splice(k,0,it);last=k;bout(`mochila.insert(${i}, ${q(it)})`,`Metido en el lugar ${k}. Los demás se corrieron.`)}
+else if(op==='set'){if(i<0||i>=bag.length)bout(`mochila[${i}] = ${q(it)}`,'IndexError: ese lugar no existe',true);else{bag[i]=it;last=i;bout(`mochila[${i}] = ${q(it)}`,`Cambiado lo que había en el lugar ${i}.`)}}
+else if(op==='remove'){const k=bag.indexOf(it);if(k<0)bout(`mochila.remove(${q(it)})`,`ValueError: ${q(it)} no está en la mochila`,true);else{bag.splice(k,1);bout(`mochila.remove(${q(it)})`,`Sacado ${q(it)} (buscó por nombre).`)}}
+else if(op==='pop'){if(i<0||i>=bag.length)bout(`mochila.pop(${i})`,'IndexError: ese lugar no existe',true);else{const x=bag.splice(i,1)[0];bout(`mochila.pop(${i})`,`Sacado ${q(x)} (buscó por lugar).`)}}
+else{bag=BAG0.slice();bout('mochila = ["carpeta", "cartuchera", "botella", "alfajor"]','Mochila como al principio.')}
+drawBag()}));
+drawBag();bout('mochila = ["carpeta", "cartuchera", "botella", "alfajor"]','Probá los botones. Escribí la cosa y el lugar arriba.');
+const dias=['lunes','miércoles','viernes'];
+$('days').innerHTML=dias.map((d,i)=>`<div class="item">${q(d)}<small>lugar ${i}</small></div>`).join('');
+$('dTry').addEventListener('click',()=>{const d=$('days');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');$('dOut').innerHTML=hl('dias[0] = "sábado"')+`\n<span class="err">TypeError: 'tuple' object does not support item assignment</span>\n<span class="c">En criollo: una tupla no se puede modificar.</span>`});
+const jug={nombre:'"Sofi"',nivel:'4',vidas:'3',tiene_escudo:'False'};
+$('keys').innerHTML=Object.keys(jug).map(k=>`<button class="ghost" data-k="${k}">"${k}"</button>`).join('');
+const showK=k=>{$('kOut').innerHTML=hl(`print(jugador["${k}"])`)+'\n'+esc(jug[k].replace(/"/g,''))};
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showK(b.dataset.k)});showK('nombre');
+
+/* Nivel 5: notas */
+const runNotes=()=>{const raw=$('notes').value;const parts=raw.split(/[\s,;]+/).filter(Boolean);const nums=parts.map(Number);const bad=parts.filter((p,i)=>isNaN(nums[i]));if(!parts.length){$('stats').innerHTML='';$('nOut').innerHTML='<span class="err">La lista está vacía: no hay nada para promediar.</span>';return}if(bad.length){$('stats').innerHTML='';$('nOut').innerHTML=`<span class="err">TypeError: "${esc(bad[0])}" no es un número.</span>\n<span class="c">sum(), min() y max() necesitan números.</span>`;return}const s=nums.reduce((a,b)=>a+b,0),avg=s/nums.length;const st=[['len(notas)',nums.length],['min(notas)',Math.min(...nums)],['max(notas)',Math.max(...nums)],['sum(notas)',s],['promedio',avg]];$('stats').innerHTML=st.map(([c,v])=>`<div class="stat"><code>${c}</code><b>${fmt(v)}</b></div>`).join('');$('nOut').innerHTML=hl(`promedio = sum(notas) / len(notas)   # ${fmt(s)} / ${nums.length}`)+'\n'+(avg>=7?`<span style="color:#7ee0a6">Promedio ${fmt(avg)}: ¡Sofi no se lleva Matemática!</span>`:`<span class="err">Promedio ${fmt(avg)}: no llega al 7. A estudiar para diciembre.</span>`)};
+$('notes').addEventListener('input',runNotes);runNotes();
+const runLen=()=>{const t=$('word').value;$('wLen').innerHTML=hl(`len("${t}")`)+'\n'+t.length};
+$('word').addEventListener('input',runLen);runLen();
+
+/* Nivel 6: función */
+const runM=()=>{const r=+$('rad').value,pi=parseFloat($('piv').value);$('radV').textContent=r;const okPi=!isNaN(pi);$('mIn').textContent=`r = ${r}, pi = ${okPi?pi:'?'}`;$('mOut').textContent=okPi?`return ${fmt(pi*r*r)}`:'falta pi';code($('mcode'),`c = area_circ(${r}, ${okPi?pi:'?'})\nprint("El área es", c)   # ${okPi?fmt(pi*r*r):'?'}`)};
+$('rad').addEventListener('input',runM);$('piv').addEventListener('input',runM);runM();
+const pips={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const drawDie=n=>{const d=$('die');const big=$('d33').checked;if(big){d.className='die num';d.textContent=n;}else{d.className='die';d.innerHTML=[1,2,3,4,5,6,7,8,9].map(c=>pips[n].includes(c)?`<i style="grid-area:${Math.ceil(c/3)}/${(c-1)%3+1}"></i>`:'').join('')}code($('dcode'),`numero = random.randint(1, ${big?33:6})\nprint("el número es", numero)   # ${n}`)};
+$('roll').addEventListener('click',()=>{const max=$('d33').checked?33:6;drawDie(1+Math.floor(Math.random()*max))});
+$('d33').addEventListener('change',()=>drawDie($('d33').checked?17:4));drawDie(4);
+
+/* Final: quiz */
+const QS=[
+['¿Qué muestra print(type(1.8))?',["<class 'int'>","<class 'float'>","<class 'str'>"],1,'1.8 tiene decimales, así que es float.'],
+['El usuario escribe 5 cuando el programa hace input(). ¿Qué tipo de dato devuelve input()?',['int','float','str'],2,'input() siempre devuelve texto. Para hacer cuentas hay que convertirlo con int() o float().'],
+['¿Cuánto da 7 % 2?',['3','1','3.5'],1,'7 dividido 2 da 3 y sobra 1. El % da el resto.'],
+['¿Cuántas veces se repite el bloque de for i in range(5):?',['4 veces','5 veces','6 veces'],1,'range(5) genera 0, 1, 2, 3 y 4: son 5 vueltas.'],
+['¿Qué hace break dentro de un ciclo?',['Saltea esa vuelta y sigue','Corta el ciclo entero','Vuelve a empezar el ciclo'],1,'break apaga la música; continue saltea un tema.'],
+['Si mochila = ["carpeta", "botella", "alfajor"], ¿qué es mochila[0]?',['"carpeta"','"botella"','Da error'],0,'Las posiciones empiezan en 0.'],
+['¿Cuál de estas estructuras NO se puede modificar?',['La lista','La tupla','El diccionario'],1,'La tupla es una lista bloqueada.'],
+['¿Para qué sirve return en una función?',['Para mostrar en pantalla','Para devolver el resultado y poder guardarlo','Para repetir la función'],1,'print muestra; return te da el resultado en la mano.']
+];
+let ans={};
+const drawQ=()=>{$('quiz').innerHTML=QS.map((x,i)=>`<div class="q"><h3>${i+1}. ${esc(x[0])}</h3><div class="opts">${x[1].map((o,j)=>{let c='';if(ans[i]!==undefined){if(j===x[2])c='right';else if(j===ans[i])c='wrong'}return`<button data-q="${i}" data-o="${j}" class="${c}" ${ans[i]!==undefined?'aria-disabled="true"':''}>${esc(o)}</button>`}).join('')}</div>${ans[i]!==undefined?`<p class="why"><b>${ans[i]===x[2]?'¡Bien!':'Casi.'}</b> ${esc(x[3])}</p>`:''}</div>`).join('');const ok=Object.keys(ans).filter(k=>ans[k]===QS[k][2]).length;const n=Object.keys(ans).length;$('score').textContent=n===QS.length?`${ok} de 8 · ${ok===8?'¡Ludo está orgulloso!':ok>=5?'¡Muy bien!':'Repasá los niveles y volvé a jugar'}`:`${ok} de 8`};
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;drawQ()});
+$('qReset').addEventListener('click',()=>{ans={};drawQ();$('quiz').scrollIntoView()});
+drawQ();
+}
+</script>
+</body>
+</html>
