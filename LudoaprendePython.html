@@ -39,7 +39,7 @@ nav{background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5v
 .hero .lead{font-weight:700}
 .robot{width:100%;max-width:400px;justify-self:center;display:block}
 .bubble{background:#fff;color:#10263d;border-radius:18px;padding:12px 18px;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:15px;display:inline-block;margin-bottom:14px;box-shadow:0 3px 0 #10263d}
-.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:34px;position:relative}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:34px;position:relative}
 .route::before{content:"";position:absolute;left:8%;right:8%;top:26px;height:8px;background:#3776ab;border-radius:9px}
 .stop{position:relative;text-align:center;text-decoration:none;color:inherit;font-weight:800;font-size:14px;line-height:1.25}
 .stop b{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 8px;border-radius:50%;background:#fff;color:#10263d;border:6px solid #3776ab;font:700 22px Fredoka,sans-serif}
@@ -115,11 +115,31 @@ p code,li code{background:color-mix(in srgb,var(--blue) 14%,transparent);padding
 .q .opts button.wrong{background:var(--coral);border-color:var(--coral);color:#fff}
 .q .why{margin-top:10px;font-size:15px;color:var(--soft)}
 .score{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;padding:10px 18px;border-radius:99px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.consigna{background:var(--paper);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:10px}
+.hunt{background:var(--code);border-radius:14px;padding:8px;overflow-x:auto}
+.ln{display:grid;grid-template-columns:2.4em max-content;width:100%;min-width:max-content;text-align:left;background:transparent;border:2px solid transparent;border-radius:8px;min-height:40px;padding:4px 8px;font:14px/1.5 'JetBrains Mono',monospace;color:#e8f0f8;white-space:pre;cursor:pointer}
+.ln span:first-child{color:#6f86a0}
+.ln:hover{border-color:#3f5a78}
+.ln.mark{background:rgba(255,212,59,.22);border-color:#ffd43b}
+.ln.good{background:rgba(95,211,154,.25);border-color:#5fd39a}
+.ln.bad{background:rgba(255,130,119,.25);border-color:#ff8277}
+.ln.miss{border:2px dashed #ff8277}
+.fix{border-left:4px solid var(--blue);padding:6px 0 6px 12px;margin:10px 0}
+.fix b{font-family:'JetBrains Mono',monospace}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 15px Fredoka,sans-serif;border-bottom:2px solid var(--ink)}
+td:first-child{font:700 14px 'JetBrains Mono',monospace;color:var(--coral);white-space:nowrap}
+.checks{columns:2 300px;column-gap:28px;padding-left:22px;margin:0}
+.checks li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;font:700 13px Nunito,sans-serif;color:var(--soft)}}
 footer{background:var(--code);color:#dbe6f1}
 footer a{color:#ffd43b}
 .note{font-size:14px;color:var(--soft)}
 @media(max-width:900px){.chap,.below{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.heroGrid{grid-template-columns:minmax(0,1fr)}.robot{max-width:240px}.pic{order:-1}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.route::before{display:none}.termo{grid-template-columns:70px minmax(0,1fr)}}
+@media(max-width:700px){.heroGrid{grid-template-columns:minmax(0,1fr)}.robot{max-width:240px}.pic{order:-1}.route{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.route::before{display:none}.termo{grid-template-columns:70px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .blink{animation:blink 4s infinite;transform-origin:center 120px}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
@@ -128,7 +148,7 @@ footer a{color:#ffd43b}
 <body>
 
 <nav aria-label="Niveles"><div class="scroll">
-<a href="#prologo">Prólogo</a><a href="#nivel-1">1 · Hablar</a><a href="#nivel-2">2 · Decidir</a><a href="#nivel-3">3 · Repetir</a><a href="#nivel-4">4 · Guardar</a><a href="#nivel-5">5 · Herramientas</a><a href="#nivel-6">6 · Recetas</a><a href="#final">Final</a>
+<a href="#prologo">Prólogo</a><a href="#nivel-1">1 · Hablar</a><a href="#nivel-2">2 · Decidir</a><a href="#nivel-3">3 · Repetir</a><a href="#nivel-4">4 · Guardar</a><a href="#nivel-5">5 · Herramientas</a><a href="#nivel-6">6 · Recetas</a><a href="#errores">Extra · Errores</a><a href="#final">Final</a>
 </div></nav>
 
 <header class="band hero" id="prologo">
@@ -139,7 +159,7 @@ footer a{color:#ffd43b}
 <p class="lead">Faltaban seis semanas para la Feria de Ciencias y Sofi, de 2° año, todavía no tenía proyecto.</p>
 <p>Buscando un alargue en el laboratorio de Tecno, debajo de una montaña de cables, encontró un robot petiso y abollado. En la espalda tenía una etiqueta: <b>LUDO · solo entiende Python</b>.</p>
 <p>Lo enchufó y le dijo: «Hola, Ludo. Saludá». Ludo parpadeó y… nada. Ahí Sofi descubrió la regla más importante de la programación: <b>la computadora no hace lo que querés decir, hace exactamente lo que le escribís</b>. Ni una coma más, ni una coma menos.</p>
-<p>Su plan: enseñarle Python a Ludo para que sea el juego de preguntas de su stand. Acompañala en 6 niveles. Ella aprende… y vos lo probás en cada laboratorio.</p>
+<p>Su plan: enseñarle Python a Ludo para que sea el juego de preguntas de su stand. Acompañala en 6 niveles y uno extra para cazar errores. Ella aprende… y vos lo probás en cada laboratorio.</p>
 </div>
 <div class="pic" style="text-align:center">
 <div class="bubble">&gt;&gt;&gt; esperando órdenes_</div>
@@ -176,6 +196,7 @@ footer a{color:#ffd43b}
 <a class="stop" href="#nivel-4"><b>4</b>La mochila de Sofi</a>
 <a class="stop" href="#nivel-5"><b>5</b>¿Me llevo Matemática?</a>
 <a class="stop" href="#nivel-6"><b>6</b>La receta de la abuela</a>
+<a class="stop" href="#errores"><b style="background:#ff5a4e;color:#fff">!</b>La noche antes de la Feria</a>
 </div>
 </div>
 </header>
@@ -481,13 +502,79 @@ print(tirar_dado())</pre></div>
 </div>
 </div></section>
 
+<!-- EXTRA: ERRORES -->
+<section class="band" id="errores"><div class="wrap">
+<div class="chap">
+<div class="story">
+<span class="tag" style="background:#ff5a4e;color:#fff">Nivel extra · Cazar errores</span>
+<h2>La noche antes de la Feria</h2>
+<p>La noche anterior a la Feria, Juancito quiso "mejorar" el juego y tocó el código sin avisar. A la mañana, Ludo no arrancaba: la pantalla estaba llena de letras rojas. Faltaba una hora para abrir el stand.</p>
+<p>Sofi respiró hondo. Un error en un programa se llama <b>bug</b> (bicho, en inglés). La palabra ya se usaba antes, pero se hizo famosa en 1947, cuando unos ingenieros encontraron una polilla atrapada en una computadora gigante y la pegaron en su cuaderno de trabajo. Desde entonces, arreglar errores se llama <b>depurar</b>, o <i>debuggear</i>.</p>
+<p>Ludo le dio una pista clave: <b>«Python frena en el primer error que encuentra»</b>. Si hay cinco errores, no los muestra todos juntos: aparece uno, lo arreglás, ejecutás de nuevo y aparece el siguiente.</p>
+<h3 style="margin-top:22px">El método de Sofi en 4 pasos</h3>
+<ol>
+<li><b>Leé la última línea del mensaje rojo.</b> Ahí está el tipo de error, por ejemplo <code>NameError</code>, y la explicación.</li>
+<li><b>Buscá el número de línea</b> (<code>line 8</code>). Ojo: si falta un paréntesis o dos puntos, el error puede estar en la línea de arriba.</li>
+<li><b>Arreglá uno solo y volvé a ejecutar.</b> Repetí hasta que no aparezca más rojo.</li>
+<li><b>Probá con datos y compará con la consigna.</b> Hay errores que no muestran ningún mensaje: el programa funciona, pero da un resultado equivocado. Se llaman <b>errores de lógica</b>.</li>
+</ol>
+<h3 style="margin-top:22px">Así se lee el mensaje rojo</h3>
+<pre class="py">Traceback (most recent call last):
+  File "juego.py", line 8, in &lt;module&gt;     # dónde: línea 8
+    print("Todavía no podés pasar, " + Nombre)
+NameError: name 'Nombre' is not defined    # qué: el tipo de error</pre>
+</div>
+<div class="lab">
+<h3>Laboratorio: simulacro de la prueba</h3>
+<p class="hint">Cada programa tiene 5 errores. Tocá las líneas donde ves un error y después tocá Revisar.</p>
+<div class="tabs" id="hTabs"></div>
+<div class="consigna" id="hCons"></div>
+<div class="hunt" id="hCode"></div>
+<div class="row"><button id="hCheck">Revisar mis marcas</button><button class="ghost" id="hSol">Ver la solución</button><button class="ghost" id="hReset">Borrar marcas</button></div>
+<div class="out" id="hOut">Marcadas: 0 de 5.</div>
+<div id="hFix"></div>
+</div>
+</div>
+<div style="margin-top:36px">
+<h3>Diccionario de errores de Ludo</h3>
+<p class="hint">Los mensajes más comunes, qué quieren decir y cómo se arreglan.</p>
+<div class="scroll" style="display:block"><table class="stack"><thead><tr><th>Error</th><th>Qué te está diciendo</th><th>Ejemplo con error</th><th>Arreglado</th></tr></thead><tbody id="errTable"></tbody></table></div>
+</div>
+<div class="below">
+<div><h3>Lista para revisar en la prueba, línea por línea</h3>
+<ul class="checks">
+<li>¿Cada <code>if</code>, <code>elif</code>, <code>else</code>, <code>for</code>, <code>while</code> y <code>def</code> termina con <b>dos puntos</b>?</li>
+<li>¿Lo de adentro tiene <b>sangría</b>, y todas las líneas del mismo bloque están alineadas?</li>
+<li>¿Todas las <b>comillas</b> y los <b>paréntesis</b> que se abren se cierran? Contalos.</li>
+<li>¿Las comillas son del mismo tipo? <code>"hola'</code> está mal.</li>
+<li>Para preguntar, ¿usa <code>==</code> y no <code>=</code>?</li>
+<li>¿Cada variable está escrita <b>igual</b> en todos lados, con las mismas mayúsculas?</li>
+<li>¿La variable se crea <b>antes</b> de usarse?</li>
+<li>¿<code>print</code>, <code>True</code> y <code>False</code> están bien escritos? (<code>Print</code> y <code>true</code> fallan).</li>
+<li>¿Cada <code>input()</code> que se usa para hacer cuentas tiene <code>int()</code> o <code>float()</code>?</li>
+<li>¿Hay un <code>+</code> que pega texto con número? Usá una coma o <code>str()</code>.</li>
+<li>¿Los lugares de la lista empiezan en 0? ¿El último lugar existe?</li>
+<li>¿El <code>range()</code> llega hasta donde pide la consigna? El fin no se incluye.</li>
+<li>¿El <code>while</code> cambia algo adentro para poder terminar?</li>
+<li>¿El programa hace <b>lo que pide la consigna</b>? Probalo con un ejemplo a mano.</li>
+</ul></div>
+<div class="sum"><h3>En criollo</h3><ul>
+<li>Primero leé el <b>tipo</b> de error (última línea) y después el <b>número de línea</b>.</li>
+<li>Arreglá de a un error y volvé a ejecutar.</li>
+<li>Los errores de escritura (<code>SyntaxError</code>, <code>IndentationError</code>) frenan todo antes de empezar.</li>
+<li>Los demás aparecen recién cuando Python llega a esa línea.</li>
+<li class="warn">Ojo: los errores de lógica no muestran nada en rojo. Hay que compararlos con la consigna.</li>
+</ul></div>
+</div>
+</div></section>
+
 <!-- FINAL -->
 <section class="band hero" id="final"><div class="wrap">
 <span class="tag" style="background:#10263d;color:#ffd43b">Final</span>
 <h2>El día de la Feria</h2>
-<p style="max-width:40em;font-size:18px">El sábado de la Feria, la fila del stand daba la vuelta al patio. Ludo saludaba con su <code>print()</code>, controlaba la edad con un <code>if</code>, repetía preguntas con un <code>for</code>, guardaba los puntajes en una lista y elegía preguntas al azar con <code>random</code>. Todo lo que aprendiste en los 6 niveles, funcionando junto. Este es el juego de Sofi: ¿cuántas sacás?</p>
+<p style="max-width:40em;font-size:18px">El sábado de la Feria, la fila del stand daba la vuelta al patio. Ludo saludaba con su <code>print()</code>, controlaba la edad con un <code>if</code>, repetía preguntas con un <code>for</code>, guardaba los puntajes en una lista y elegía preguntas al azar con <code>random</code>. Y gracias al método de los errores, el código que rompió Juancito volvió a funcionar a tiempo. Todo lo que aprendiste, funcionando junto. Este es el juego de Sofi: ¿cuántas sacás?</p>
 </div></section>
-<section class="band"><div class="wrap"><div class="row" style="margin-top:0;margin-bottom:18px"><span class="score" id="score">0 de 8</span><button class="ghost" id="qReset">Jugar de nuevo</button></div><div class="quiz" id="quiz"></div></div></section>
+<section class="band"><div class="wrap"><div class="row" style="margin-top:0;margin-bottom:18px"><span class="score" id="score">0 de 10</span><button class="ghost" id="qReset">Jugar de nuevo</button></div><div class="quiz" id="quiz"></div></div></section>
 
 <footer class="band"><div class="wrap">
 <h3>¿Querés la versión completa?</h3>
@@ -577,6 +664,47 @@ const drawDie=n=>{const d=$('die');const big=$('d33').checked;if(big){d.classNam
 $('roll').addEventListener('click',()=>{const max=$('d33').checked?33:6;drawDie(1+Math.floor(Math.random()*max))});
 $('d33').addEventListener('change',()=>drawDie($('d33').checked?17:4));drawDie(4);
 
+/* Extra: errores */
+const HUNTS=[
+{name:'Programa 1 · La entrada',cons:'Consigna: pedir nombre y edad. Con 12 años o más, deja pasar. Si la edad es 0, avisa que no existe. Si no, dice que todavía no puede pasar.',
+lines:['nombre = input("¿Cómo te llamás? ")','edad = input("¿Cuántos años tenés? ")','if edad >= 12','print("¡Pasá,", nombre, "!")','elif edad = 0:','    print("Esa edad no existe")','else:','    print("Todavía no podés pasar, " + Nombre)'],
+bugs:{1:['TypeError','input() devuelve texto y después se compara con un número.','edad = int(input("¿Cuántos años tenés? "))'],2:['SyntaxError','Faltan los dos puntos al final del if.','if edad >= 12:'],3:['IndentationError','Lo que va adentro del if necesita sangría.','    print("¡Pasá,", nombre, "!")'],4:['SyntaxError','Para preguntar se usa == y no =.','elif edad == 0:'],7:['NameError','La variable se llama nombre, en minúscula.','    print("Todavía no podés pasar, " + nombre)']}},
+{name:'Programa 2 · Las notas',cons:'Consigna: pedir 3 notas, guardarlas en una lista, mostrar la lista completa y el promedio usando la función promedio.',
+lines:['def promedio(notas)','    return sum(notas) / len(notas)','notas = []','for i in range(1, 3):','    nota = float(input("Nota: "))','    notas.append(nota)','print("Notas:", notas[3])','prom = promedio(Notas)','print("Tu promedio es " + prom)'],
+bugs:{0:['SyntaxError','Faltan los dos puntos al final del def.','def promedio(notas):'],3:['Error de lógica','range(1, 3) da solo 2 vueltas (1 y 2), y la consigna pide 3 notas. No aparece en rojo.','for i in range(3):'],6:['IndexError','Con 3 notas, los lugares son 0, 1 y 2: el lugar 3 no existe. Además, hay que mostrar la lista completa.','print("Notas:", notas)'],7:['NameError','La lista se llama notas, en minúscula.','prom = promedio(notas)'],8:['TypeError','No se puede pegar texto con un número usando +. Usá una coma.','print("Tu promedio es", prom)']}},
+{name:'Programa 3 · La alcancía',cons:'Consigna: pedir cuánto se quiere juntar y sumar depósitos hasta llegar al objetivo. Al final, mostrar el total guardado en la ficha y si sobró plata.',
+lines:['objetivo = int(input("¿Cuánto querés juntar? "))','total = "0"','while total < objetivo:','    deposito = int(input("Depósito: ")','    total = total + deposito','ficha = {"objetivo": objetivo, "total": total}','print("Juntaste", ficha["Total"])','if total == objetivo:','    print("¡Justo lo que querías!")','else','    print(\'Te sobraron", total - objetivo)'],
+bugs:{1:['TypeError','"0" entre comillas es texto, y después se compara y se suma con números.','total = 0'],3:['SyntaxError','Se abren dos paréntesis y se cierra uno solo.','    deposito = int(input("Depósito: "))'],6:['KeyError','La clave del diccionario es "total", en minúscula.','print("Juntaste", ficha["total"])'],9:['SyntaxError','Faltan los dos puntos después del else.','else:'],10:['SyntaxError','La comilla que abre (\') no es igual a la que cierra (").','    print("Te sobraron", total - objetivo)']}}
+];
+let hCur=0,hMarks=new Set(),hState='';
+const drawHunt=()=>{const H=HUNTS[hCur],bugs=H.bugs;
+$('hTabs').innerHTML=HUNTS.map((h,i)=>`<button class="ghost" data-h="${i}" aria-pressed="${i===hCur}">${esc(h.name)}</button>`).join('');
+$('hCons').textContent=H.cons;
+$('hCode').innerHTML=H.lines.map((l,i)=>{let c=hMarks.has(i)?'mark':'';if(hState){const isBug=i in bugs;if(hMarks.has(i))c=isBug?'good':'bad';else if(isBug&&hState==='sol')c='miss'}return`<button class="ln ${c}" data-l="${i}" aria-pressed="${hMarks.has(i)}"><span>${i+1}</span><span>${hl(l)}</span></button>`}).join('');
+const found=[...hMarks].filter(i=>i in bugs).length,wrong=hMarks.size-found;
+if(hState==='check')$('hOut').innerHTML=`Encontraste <b>${found} de 5</b>.`+(wrong?`\n<span class="err">${wrong} ${wrong===1?'línea marcada está bien':'líneas marcadas están bien'}: no tienen error.</span>`:'')+(found<5?'\n<span class="c">Seguí buscando o tocá Ver la solución.</span>':'\n¡Los encontraste todos! Mirá la solución para ver cómo se arregla cada uno.');
+else if(hState==='sol')$('hOut').innerHTML=`Encontraste ${found} de 5. Los que te faltaron tienen borde punteado.`;
+else $('hOut').textContent=`Marcadas: ${hMarks.size}. Hay 5 errores.`;
+$('hFix').innerHTML=hState==='sol'?Object.keys(bugs).map(k=>{const[t,why,fix]=bugs[k];return`<div class="fix"><b>Línea ${+k+1} · ${esc(t)}</b><br>${esc(why)}<pre style="margin:6px 0 0">${hl(fix)}</pre></div>`}).join(''):''};
+$('hTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;hCur=+b.dataset.h;hMarks=new Set();hState='';drawHunt()});
+$('hCode').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||hState==='sol')return;const i=+b.dataset.l;hMarks.has(i)?hMarks.delete(i):hMarks.add(i);hState='';drawHunt()});
+$('hCheck').addEventListener('click',()=>{hState='check';drawHunt()});
+$('hSol').addEventListener('click',()=>{hState='sol';drawHunt()});
+$('hReset').addEventListener('click',()=>{hMarks=new Set();hState='';drawHunt()});
+drawHunt();
+const ERRS=[
+['SyntaxError','Está mal escrito: no es Python válido. Lo más común: faltan dos puntos, un paréntesis o una comilla, o hay un = donde va ==.','if edad >= 12','if edad >= 12:'],
+['IndentationError','La sangría está mal: falta, sobra o no está alineada.','for i in range(3):\nprint(i)','for i in range(3):\n    print(i)'],
+['NameError','No conoce ese nombre: la variable está mal escrita, tiene otra mayúscula, no se creó antes o es un texto sin comillas.','print(Nombre)\nPrint("hola")\nx = true','print(nombre)\nprint("hola")\nx = True'],
+['TypeError','Mezcla tipos que no se pueden mezclar, como texto con número.','print("Edad: " + 13)','print("Edad:", 13)\nprint("Edad: " + str(13))'],
+['ValueError','El tipo está bien, pero el valor no sirve para convertirlo.','int("hola")\nint("1.5")','float("1.5")\n# o usar try / except'],
+['ZeroDivisionError','Se intentó dividir por cero.','print(10 / 0)','if divisor != 0:\n    print(10 / divisor)'],
+['IndexError','Ese lugar de la lista no existe. Recordá que se empieza a contar desde 0.','lista = [5, 8, 9]\nprint(lista[3])','print(lista[2])'],
+['KeyError','Esa clave no está en el diccionario. Tiene que escribirse exactamente igual.','ficha["Nombre"]','ficha["nombre"]'],
+['Error de lógica','No aparece nada en rojo: el programa corre, pero el resultado está mal.','range(1, 10)   # para llegar a 10\n(a + b / 2)    # promedio','range(1, 11)\n(a + b) / 2']
+];
+$('errTable').innerHTML=ERRS.map(([e,q,bad,ok])=>`<tr><td data-l="Error">${esc(e)}</td><td data-l="Qué te está diciendo">${esc(q)}</td><td data-l="Ejemplo con error"><pre style="margin:0">${hl(bad)}</pre></td><td data-l="Arreglado"><pre style="margin:0">${hl(ok)}</pre></td></tr>`).join('');
+
 /* Final: quiz */
 const QS=[
 ['¿Qué muestra print(type(1.8))?',["<class 'int'>","<class 'float'>","<class 'str'>"],1,'1.8 tiene decimales, así que es float.'],
@@ -586,10 +714,12 @@ const QS=[
 ['¿Qué hace break dentro de un ciclo?',['Saltea esa vuelta y sigue','Corta el ciclo entero','Vuelve a empezar el ciclo'],1,'break apaga la música; continue saltea un tema.'],
 ['Si mochila = ["carpeta", "botella", "alfajor"], ¿qué es mochila[0]?',['"carpeta"','"botella"','Da error'],0,'Las posiciones empiezan en 0.'],
 ['¿Cuál de estas estructuras NO se puede modificar?',['La lista','La tupla','El diccionario'],1,'La tupla es una lista bloqueada.'],
-['¿Para qué sirve return en una función?',['Para mostrar en pantalla','Para devolver el resultado y poder guardarlo','Para repetir la función'],1,'print muestra; return te da el resultado en la mano.']
+['¿Para qué sirve return en una función?',['Para mostrar en pantalla','Para devolver el resultado y poder guardarlo','Para repetir la función'],1,'print muestra; return te da el resultado en la mano.'],
+['¿Qué error aparece si escribís if edad >= 12 sin los dos puntos?',['NameError','SyntaxError','ValueError'],1,'Está mal escrito: falta el :, así que es un SyntaxError.'],
+['¿Qué pasa con print("Edad: " + 13)?',['Muestra Edad: 13','Da TypeError','Da IndexError'],1,'No se puede pegar texto con un número usando +. Se arregla con una coma o con str(13).']
 ];
 let ans={};
-const drawQ=()=>{$('quiz').innerHTML=QS.map((x,i)=>`<div class="q"><h3>${i+1}. ${esc(x[0])}</h3><div class="opts">${x[1].map((o,j)=>{let c='';if(ans[i]!==undefined){if(j===x[2])c='right';else if(j===ans[i])c='wrong'}return`<button data-q="${i}" data-o="${j}" class="${c}" ${ans[i]!==undefined?'aria-disabled="true"':''}>${esc(o)}</button>`}).join('')}</div>${ans[i]!==undefined?`<p class="why"><b>${ans[i]===x[2]?'¡Bien!':'Casi.'}</b> ${esc(x[3])}</p>`:''}</div>`).join('');const ok=Object.keys(ans).filter(k=>ans[k]===QS[k][2]).length;const n=Object.keys(ans).length;$('score').textContent=n===QS.length?`${ok} de 8 · ${ok===8?'¡Ludo está orgulloso!':ok>=5?'¡Muy bien!':'Repasá los niveles y volvé a jugar'}`:`${ok} de 8`};
+const drawQ=()=>{$('quiz').innerHTML=QS.map((x,i)=>`<div class="q"><h3>${i+1}. ${esc(x[0])}</h3><div class="opts">${x[1].map((o,j)=>{let c='';if(ans[i]!==undefined){if(j===x[2])c='right';else if(j===ans[i])c='wrong'}return`<button data-q="${i}" data-o="${j}" class="${c}" ${ans[i]!==undefined?'aria-disabled="true"':''}>${esc(o)}</button>`}).join('')}</div>${ans[i]!==undefined?`<p class="why"><b>${ans[i]===x[2]?'¡Bien!':'Casi.'}</b> ${esc(x[3])}</p>`:''}</div>`).join('');const ok=Object.keys(ans).filter(k=>ans[k]===QS[k][2]).length;const n=Object.keys(ans).length;$('score').textContent=n===QS.length?`${ok} de ${QS.length} · ${ok===QS.length?'¡Ludo está orgulloso!':ok>=5?'¡Muy bien!':'Repasá los niveles y volvé a jugar'}`:`${ok} de ${QS.length}`};
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;drawQ()});
 $('qReset').addEventListener('click',()=>{ans={};drawQ();$('quiz').scrollIntoView()});
 drawQ();
