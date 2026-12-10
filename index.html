@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Esp. Ing. Astri Edith Andrada Tivani">
+<title>Python desde cero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE the front door of the course for 13-year-olds: warm, clear, in voseo
+   IDEA a level map: one path from theory to the paper test, each stop a material
+   PICTURE Ludo the robot beside the title, then numbered stops on a road
+   COLOUR Python yellow and blue, coral for the test stop
+   TYPE Fredoka titles, Nunito text
+   LAYOUT hero (title + robot); route of 5 stops as cards; PSeInt band; footer with authorship */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#10263d,#eef3f8);--soft:light-dark(#4a5f74,#b5c4d3);--line:light-dark(#d7e1eb,#2b3b4c);--panel:light-dark(#ffffff,#121d29);--blue:#3776ab;--yel:#ffd43b;--coral:#ff5a4e;--code:#0f2238}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--yel);color:#10263d}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,68px);margin-bottom:16px}
+.hero p{font-size:19px;max-width:32em}
+.hero .lead{font-weight:800}
+.robot{width:100%;max-width:300px;display:block;margin:0 auto}
+.start{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:14px;background:#10263d;color:var(--yel);font-weight:800;text-decoration:none;margin-top:8px}
+.start:hover,.start:focus-visible{background:var(--blue);color:#fff}
+@media(max-width:700px){.heroGrid{grid-template-columns:minmax(0,1fr)}.robot{max-width:180px}.pic{order:-1}}
+</style>
+<header class="band hero"><div class="wrap heroGrid">
+<div>
+<h1>Python desde cero</h1>
+<p class="lead">Todo el material del curso en un solo lugar: la teoría, los ejercicios resueltos y la práctica para la prueba.</p>
+<p>Seguí el camino en orden. Primero entendé con Ludo, después practicá, y antes de la prueba cazá errores.</p>
+<a class="start" href="LudoaprendePython.html">Empezar por la teoría</a>
+</div>
+<div class="pic">
+<svg class="robot" viewBox="0 0 300 330" role="img" aria-label="Ludo, un robot azul con antena y ojos amarillos">
+<ellipse cx="150" cy="316" rx="110" ry="12" fill="#10263d" opacity=".18"/>
+<line x1="150" y1="44" x2="150" y2="14" stroke="#10263d" stroke-width="6" stroke-linecap="round"/>
+<circle cx="150" cy="14" r="11" fill="#ff5a4e" stroke="#10263d" stroke-width="4"/>
+<rect x="62" y="42" width="176" height="128" rx="34" fill="#3776ab" stroke="#10263d" stroke-width="6"/>
+<rect x="70" y="50" width="160" height="22" rx="11" fill="#5b93c7" opacity=".7"/>
+<rect x="84" y="70" width="132" height="80" rx="20" fill="#10263d"/>
+<rect x="104" y="92" width="26" height="30" rx="9" fill="#ffd43b"/><rect x="170" y="92" width="26" height="30" rx="9" fill="#ffd43b"/>
+<path d="M126 134 q24 14 48 0" fill="none" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/>
+<rect x="44" y="92" width="22" height="44" rx="10" fill="#ffd43b" stroke="#10263d" stroke-width="5"/>
+<rect x="234" y="92" width="22" height="44" rx="10" fill="#ffd43b" stroke="#10263d" stroke-width="5"/>
+<rect x="128" y="168" width="44" height="18" fill="#2a5a87" stroke="#10263d" stroke-width="5"/>
+<rect x="78" y="182" width="144" height="104" rx="26" fill="#3776ab" stroke="#10263d" stroke-width="6"/>
+<rect x="108" y="212" width="84" height="46" rx="12" fill="#10263d"/>
+<circle cx="128" cy="235" r="8" fill="#ffd43b"/><circle cx="150" cy="235" r="8" fill="#ff5a4e"/><circle cx="172" cy="235" r="8" fill="#7ee0a6"/>
+<path d="M78 210 q-38 18 -30 62" fill="none" stroke="#10263d" stroke-width="16" stroke-linecap="round"/>
+<path d="M78 210 q-38 18 -30 62" fill="none" stroke="#3776ab" stroke-width="8" stroke-linecap="round"/>
+<path d="M222 210 q40 -6 46 -52" fill="none" stroke="#10263d" stroke-width="16" stroke-linecap="round"/>
+<path d="M222 210 q40 -6 46 -52" fill="none" stroke="#3776ab" stroke-width="8" stroke-linecap="round"/>
+<circle cx="48" cy="276" r="12" fill="#ffd43b" stroke="#10263d" stroke-width="5"/>
+<circle cx="268" cy="154" r="12" fill="#ffd43b" stroke="#10263d" stroke-width="5"/>
+<rect x="96" y="284" width="40" height="26" rx="10" fill="#10263d"/><rect x="164" y="284" width="40" height="26" rx="10" fill="#10263d"/>
+</svg>
+</div>
+</div></header>
+
+<style>
+.route{display:grid;gap:18px;position:relative;padding-left:0;margin:0;list-style:none}
+.route::before{content:"";position:absolute;left:29px;top:30px;bottom:30px;width:8px;background:var(--blue);border-radius:9px}
+.stop{display:grid;grid-template-columns:68px minmax(0,1fr);gap:18px;align-items:start;position:relative}
+.dot{width:66px;height:66px;border-radius:50%;background:#fff;color:#10263d;border:7px solid var(--blue);display:grid;place-items:center;font:700 24px Fredoka,sans-serif;position:relative}
+.stop.test .dot{background:var(--coral);color:#fff;border-color:var(--coral)}
+.card{border:2px solid var(--ink);border-radius:20px;padding:18px 20px;background:var(--panel);box-shadow:6px 6px 0 var(--blue)}
+.stop.test .card{box-shadow:6px 6px 0 var(--coral)}
+.card h3{font-size:24px;margin-bottom:6px}
+.card p{color:var(--soft);max-width:44em}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);font-weight:800;text-decoration:none;font-size:15.5px}
+.links a.main{background:var(--yel);color:#10263d;border-color:#10263d}
+.links a:hover,.links a:focus-visible{background:var(--ink);color:var(--bg)}
+.links small{font-weight:700;opacity:.75}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.intro{margin-bottom:26px}
+.intro h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.intro p{color:var(--soft)}
+@media(max-width:600px){.stop{grid-template-columns:minmax(0,1fr)}.route::before{display:none}.dot{width:52px;height:52px;border-width:6px;font-size:20px}}
+</style>
+<main class="band"><div class="wrap">
+<div class="intro"><h2>El camino</h2><p>Cinco paradas. Las páginas se usan en la compu o en el celu; los PDF se pueden descargar o imprimir.</p></div>
+<ol class="route">
+<li class="stop"><span class="dot">1</span><div class="card">
+<h3>Teoría para jugar: Ludo aprende Python</h3>
+<p>La historia de Sofi y Ludo, el robot que hace todo al pie de la letra. Seis niveles con laboratorios para probar cada tema: variables, condicionales, ciclos, listas, funciones y errores.</p>
+<div class="links"><a class="main" href="LudoaprendePython.html">Abrir la teoría</a></div>
+</div></li>
+<li class="stop"><span class="dot">2</span><div class="card">
+<h3>Apunte de teoría</h3>
+<p>La misma teoría, completa y ordenada, para leer y estudiar. Sin ejercicios.</p>
+<div class="links"><a class="main" href="ApuntePython.pdf">Apunte en PDF</a></div>
+</div></li>
+<li class="stop"><span class="dot">3</span><div class="card">
+<h3>Ejercicios resueltos</h3>
+<p>Todos los ejercicios con dos soluciones cada uno, lo que se ve al ejecutarlos y notas para pensar. Tiene un modo desafío que esconde las soluciones.</p>
+<div class="links"><a class="main" href="PracticaPython.html">Abrir la práctica</a><a href="PracticaPython.pdf">Versión PDF</a></div>
+</div></li>
+<li class="stop"><span class="dot">4</span><div class="card">
+<h3>Cazá los errores</h3>
+<p>Como en la prueba: cada programa tiene 5 errores. Marcalos, revisá y mirá la solución explicada de cada uno.</p>
+<div class="links"><a class="main" href="ErroresPython.html">Practicar online</a><a href="ErroresPython.pdf">Para imprimir <small>PDF</small></a></div>
+</div></li>
+<li class="stop test"><span class="dot">!</span><div class="card">
+<h3>Resumen para la prueba</h3>
+<p>Dos hojas: cómo buscar los errores en tres pasadas y los tipos de error más comunes.</p>
+<div class="links"><a class="main" href="ResumenErrores.pdf">Resumen en PDF</a></div>
+</div></li>
+</ol>
+</div></main>
+
+<style>
+.pseint{background:#0e5e57;color:#fff}
+.pseint .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.pseint h2{color:var(--yel);font-size:clamp(26px,3.6vw,36px);margin-bottom:8px}
+.pseint p{color:#e6f4f1;margin:0;max-width:40em}
+.pseint a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:14px;background:var(--yel);color:#10263d;font-weight:800;text-decoration:none;white-space:nowrap}
+.pseint a:hover,.pseint a:focus-visible{background:#fff}
+@media(max-width:700px){.pseint .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pseint"><div class="wrap">
+<div><h2>Antes de Python: PSeInt</h2><p>Ludo atiende la kermés del club: algoritmos, variables, Escribir y Leer, Si/SiNo, Y/O, y una práctica para cazar errores en pseudocódigo.</p></div>
+<a href="https://astrinsc.github.io/pSeInt/LudoAprendepSeInt.html">Abrir PSeInt</a>
+</div></section>
+
+<style>
+footer{background:var(--code);color:#dbe6f1}
+footer a{color:var(--yel)}
+</style>
+<footer class="band"><div class="wrap">
+<p><b>Autora:</b> Esp. Ing. Astri Edith Andrada Tivani</p>
+<p>© 2026 Astri Edith Andrada Tivani. Este material se puede usar y modificar <b>solo con permiso previo de la autora</b>.</p>
+<p style="margin:0">Ante cualquier duda, escribí a <a href="mailto:astriandrada@gmail.com">astriandrada@gmail.com</a></p>
+</div></footer>
+</body>
+</html>
